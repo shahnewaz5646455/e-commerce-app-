@@ -47,7 +47,7 @@ export default function NavIcons() {
         <div
           ref={cartRef}
           onClick={() => setOpenCart((prev) => !prev)}
-          className="relative"
+          className=""
         >
           <Image
             src={"/cart.png"}
@@ -60,7 +60,7 @@ export default function NavIcons() {
             <span className="text-xs text-white">2</span>
           </div>
         </div>
-        {openCart && <CartDropDown className="absolute cartDropdown right-0 top-16.25" />}
+        {openCart && <CartDropDown className="absolute cartDropdown right-0 top-12" />}
       </div>
     </div>
   );

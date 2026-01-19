@@ -68,7 +68,7 @@ const Navbar = () => {
         </div>
 
         {/* right side */}
-        <div className="right flex items-center gap-8">
+        <div className="right flex items-center gap-8  relative">
           <div className="w-100">
             <SearchBar/>
           </div>
