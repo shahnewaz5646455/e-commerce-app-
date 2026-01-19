@@ -47,7 +47,7 @@ export default function NavIcons() {
         <div
           ref={cartRef}
           onClick={() => setOpenCart((prev) => !prev)}
-          className=""
+          className="relative"
         >
           <Image
             src={"/cart.png"}
@@ -56,7 +56,7 @@ export default function NavIcons() {
             alt="profile img"
             className="cursor-pointer"
           />
-          <div className="absolute -top-2 flex h-4 -right-2 w-4 items-center justify-center rounded-full bg-purple-200 p-1">
+          <div className="absolute -top-2 flex h-4 -right-2 w-4 items-center justify-center rounded-full bg-purple-400 p-1">
             <span className="text-xs text-white">2</span>
           </div>
         </div>

@@ -34,7 +34,7 @@ const Navbar = () => {
       {/* for mobile device */}
       <div className="flex md:hidden items-center justify-between h-full px-4">
         <Link href={"/"}>
-          <div className="text-2xl tracking-wide  text-purple-700">LAMA</div>
+          <div className="text-2xl tracking-wide  text-gray-800">LAMA</div>
         </Link>
         <Menu />
       </div>
@@ -58,7 +58,7 @@ const Navbar = () => {
               <li key={idx}>
                 <Link 
                   href={item.link} 
-                  className="text-gray-600 hover:text-purple-600 transition-colors duration-200 font-medium"
+                  className="text-gray-800 hover:text-purple-600 transition-colors duration-200 font-medium"
                 >
                   {item.label}
                 </Link>

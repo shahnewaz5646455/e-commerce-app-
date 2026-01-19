@@ -45,7 +45,7 @@ export default function Menu() {
       <TbMenu2 size={28} onClick={handleOpen} />
       {open && (
         <Links
-          className="absolute  top-20 left-0 w-full h-[calc(100vh-80px)]"
+          className="absolute z-40  top-20 left-0 w-full h-[calc(100vh-80px)]"
           open={open}
         />
       )}
