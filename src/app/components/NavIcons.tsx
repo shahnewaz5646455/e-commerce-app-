@@ -1,10 +1,32 @@
 "use client";
 import Image from "next/image";
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import CartDropDown from "./CartDropDown";
 
 export default function NavIcons() {
   const [openCart, setOpenCart] = useState(false);
+  const cartRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (e: MouseEvent) => {
+      const target = e.target as Node;
+      
+      // Check if the click is outside the cart icon
+      if (
+        cartRef.current &&
+        !cartRef.current.contains(target) &&
+        !(target as Element).closest?.(".cartDropdown")
+      ) {
+        setOpenCart(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
+
   return (
     <div className="flex items-center gap-3">
       <Image
@@ -22,7 +44,11 @@ export default function NavIcons() {
         className="cursor-pointer"
       />
       <div className="">
-        <div onClick={()=>setOpenCart((prev)=>!prev)} className="relative">
+        <div
+          ref={cartRef}
+          onClick={() => setOpenCart((prev) => !prev)}
+          className="relative"
+        >
           <Image
             src={"/cart.png"}
             width={22}
@@ -34,7 +60,7 @@ export default function NavIcons() {
             <span className="text-xs text-white">2</span>
           </div>
         </div>
-        {openCart && <CartDropDown className="absolute  right-0 top-[65px]"/>}
+        {openCart && <CartDropDown className="absolute cartDropdown right-0 top-16.25" />}
       </div>
     </div>
   );

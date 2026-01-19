@@ -34,7 +34,7 @@ export default function CartDropDown({ className = "" }) {
         </div>
         <div className="flex items-center justify-between">
             <button className="py-2 px-3 text-sm border rounded-sm">View Cart</button>
-            <button className="py-2 px-3 text-sm text-white border border-black bg-black border rounded-sm">Check Out</button>
+            <button className="py-2 px-3 text-sm text-white border border-black bg-black rounded-sm">Check Out</button>
         </div>
       </div>
     </div>

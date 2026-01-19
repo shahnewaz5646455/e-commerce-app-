@@ -5,31 +5,76 @@ import { TiShoppingCart } from "react-icons/ti";
 import SearchBar from "./SearchBar";
 import NavIcons from "./NavIcons";
 
+const linkLIst = [
+  {
+    label: "Home",
+    link: "/",
+  },
+  {
+    label: "Shop",
+    link: "/",
+  },
+  {
+    label: "Deal",
+    link: "/",
+  },
+  {
+    label: "Contact",
+    link: "/",
+  },
+  {
+    label: "Cart",
+    link: "/",
+  },
+];
+
 const Navbar = () => {
   return (
     <div className="container h-20">
       {/* for mobile device */}
-      <div className="flex md:hidden items-center justify-between h-full">
+      <div className="flex md:hidden items-center justify-between h-full px-4">
         <Link href={"/"}>
-          <div className="text-2xl tracking-wide">LAMA</div>
+          <div className="text-2xl tracking-wide  text-purple-700">LAMA</div>
         </Link>
         <Menu />
       </div>
+      
       {/* for desktop device */}
-      <div className="hidden md:flex h-full justify-between gap-8">
+      <div className="hidden md:flex h-full items-center justify-between gap-8 px-6">
         {/* left side */}
-        <div className="left w-1/3 flex items-center">
+        <div className="left flex items-center gap-12">
           {/* logo and website name */}
-            <Link href={"/"} className="flex items-center gap-3">
-              <TiShoppingCart size={26} color="purple"/>
-              <div className="text-2xl tracking-wide">LAMA</div>
-            </Link>
+          <Link href={"/"} className="flex items-center gap-3 group">
+            <TiShoppingCart 
+              size={28} 
+              className="text-purple-600 transition-transform group-hover:scale-110" 
+            />
+            <div className="text-2xl tracking-wide  text-gray-800">LAMA</div>
+          </Link>
+          
+          {/* Navigation links */}
+          <ul className="hidden xl:flex gap-6">
+            {linkLIst.map((item, idx) => (
+              <li key={idx}>
+                <Link 
+                  href={item.link} 
+                  className="text-gray-600 hover:text-purple-600 transition-colors duration-200 font-medium"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* right side */}
-        <div className="right w-2/3 flex items-center gap-8 justify-between relative">
-          <SearchBar/>
-          <NavIcons/>
+        <div className="right flex items-center gap-8">
+          <div className="w-100">
+            <SearchBar/>
+          </div>
+          <div className="shrink-0">
+            <NavIcons/>
+          </div>
         </div>
       </div>
     </div>
