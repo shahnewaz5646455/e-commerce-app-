@@ -7,7 +7,7 @@ export default function ProductList() {
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
       {Array.from({ length: 4 }).map((item, idx) => {
         return (
-          <Link href={"/"} className=" space-y-3">
+          <Link key={idx} href={"/"} className=" space-y-3">
             <div className="relative w-full h-80 ">
               <Image
                 src={
